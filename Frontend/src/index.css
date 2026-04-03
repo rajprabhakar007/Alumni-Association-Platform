@@ -1,0 +1,161 @@
+@import "tailwindcss"; 
+
+ /* body {
+  margin: 0;
+  padding: 0;
+} */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 231 48% 94%;
+    --foreground: 235 20% 25%;
+    --card: 0 0% 100%;
+    --card-foreground: 235 20% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 235 20% 25%;
+    --primary: 235 63% 30%;
+    --primary-foreground: 220 20% 98%;
+    --secondary: 231 30% 88%;
+    --secondary-foreground: 235 63% 30%;
+    --muted: 231 30% 88%;
+    --muted-foreground: 235 20% 45%;
+    --accent: 36 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 231 20% 80%;
+    --input: 231 20% 85%;
+    --ring: 36 100% 50%;
+    --radius: 0.5rem;
+    --chart-1: 235 63% 30%;
+    --chart-2: 36 100% 50%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 235 20% 11%;
+    --foreground: 0 0% 98%;
+    --card: 235 20% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 235 20% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 36 100% 50%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 235 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 235 20% 20%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 235 63% 60%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 235 20% 25%;
+    --input: 235 20% 25%;
+    --ring: 36 100% 50%;
+    --chart-1: 235 63% 60%;
+    --chart-2: 36 100% 50%;
+    --chart-3: 197 37% 54%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif; /* direct font fallback */
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif; /* direct font fallback */
+  }
+}
+
+@layer utilities {
+  /* Background colors */
+  .bg-background { background-color: hsl(var(--background)); }
+  .bg-foreground { background-color: hsl(var(--foreground)); }
+  .bg-card { background-color: hsl(var(--card)); }
+  .bg-card-foreground { background-color: hsl(var(--card-foreground)); }
+  .bg-popover { background-color: hsl(var(--popover)); }
+  .bg-popover-foreground { background-color: hsl(var(--popover-foreground)); }
+  .bg-primary { background-color: hsl(var(--primary)); }
+  .bg-primary-foreground { background-color: hsl(var(--primary-foreground)); }
+  .bg-secondary { background-color: hsl(var(--secondary)); }
+  .bg-secondary-foreground { background-color: hsl(var(--secondary-foreground)); }
+  .bg-muted { background-color: hsl(var(--muted)); }
+  .bg-muted-foreground { background-color: hsl(var(--muted-foreground)); }
+  .bg-accent { background-color: hsl(var(--accent)); }
+  .bg-accent-foreground { background-color: hsl(var(--accent-foreground)); }
+  .bg-destructive { background-color: hsl(var(--destructive)); }
+  .bg-destructive-foreground { background-color: hsl(var(--destructive-foreground)); }
+  .bg-border { background-color: hsl(var(--border)); }
+  .bg-input { background-color: hsl(var(--input)); }
+  .bg-ring { background-color: hsl(var(--ring)); }
+  .bg-chart-1 { background-color: hsl(var(--chart-1)); }
+  .bg-chart-2 { background-color: hsl(var(--chart-2)); }
+  .bg-chart-3 { background-color: hsl(var(--chart-3)); }
+  .bg-chart-4 { background-color: hsl(var(--chart-4)); }
+  .bg-chart-5 { background-color: hsl(var(--chart-5)); }
+
+  /* Text colors */
+  .text-background { color: hsl(var(--background)); }
+  .text-foreground { color: hsl(var(--foreground)); }
+  .text-card { color: hsl(var(--card)); }
+  .text-card-foreground { color: hsl(var(--card-foreground)); }
+  .text-popover { color: hsl(var(--popover)); }
+  .text-popover-foreground { color: hsl(var(--popover-foreground)); }
+  .text-primary { color: hsl(var(--primary)); }
+  .text-primary-foreground { color: hsl(var(--primary-foreground)); }
+  .text-secondary { color: hsl(var(--secondary)); }
+  .text-secondary-foreground { color: hsl(var(--secondary-foreground)); }
+  .text-muted { color: hsl(var(--muted)); }
+  .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+  .text-accent { color: hsl(var(--accent)); }
+  .text-accent-foreground { color: hsl(var(--accent-foreground)); }
+  .text-destructive { color: hsl(var(--destructive)); }
+  .text-destructive-foreground { color: hsl(var(--destructive-foreground)); }
+  .text-border { color: hsl(var(--border)); }
+  .text-input { color: hsl(var(--input)); }
+  .text-ring { color: hsl(var(--ring)); }
+  .text-chart-1 { color: hsl(var(--chart-1)); }
+  .text-chart-2 { color: hsl(var(--chart-2)); }
+  .text-chart-3 { color: hsl(var(--chart-3)); }
+  .text-chart-4 { color: hsl(var(--chart-4)); }
+  .text-chart-5 { color: hsl(var(--chart-5)); }
+
+  /* Border colors */
+  .border-background { border-color: hsl(var(--background)); }
+  .border-foreground { border-color: hsl(var(--foreground)); }
+  .border-card { border-color: hsl(var(--card)); }
+  .border-card-foreground { border-color: hsl(var(--card-foreground)); }
+  .border-popover { border-color: hsl(var(--popover)); }
+  .border-popover-foreground { border-color: hsl(var(--popover-foreground)); }
+  .border-primary { border-color: hsl(var(--primary)); }
+  .border-primary-foreground { border-color: hsl(var(--primary-foreground)); }
+  .border-secondary { border-color: hsl(var(--secondary)); }
+  .border-secondary-foreground { border-color: hsl(var(--secondary-foreground)); }
+  .border-muted { border-color: hsl(var(--muted)); }
+  .border-muted-foreground { border-color: hsl(var(--muted-foreground)); }
+  .border-accent { border-color: hsl(var(--accent)); }
+  .border-accent-foreground { border-color: hsl(var(--accent-foreground)); }
+  .border-destructive { border-color: hsl(var(--destructive)); }
+  .border-destructive-foreground { border-color: hsl(var(--destructive-foreground)); }
+  .border-border { border-color: hsl(var(--border)); }
+  .border-input { border-color: hsl(var(--input)); }
+  .border-ring { border-color: hsl(var(--ring)); }
+  .border-chart-1 { border-color: hsl(var(--chart-1)); }
+  .border-chart-2 { border-color: hsl(var(--chart-2)); }
+  .border-chart-3 { border-color: hsl(var(--chart-3)); }
+  .border-chart-4 { border-color: hsl(var(--chart-4)); }
+  .border-chart-5 { border-color: hsl(var(--chart-5)); }
+}
+
