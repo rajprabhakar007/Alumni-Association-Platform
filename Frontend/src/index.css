@@ -74,6 +74,40 @@
     color: hsl(var(--foreground));
     font-family: 'Inter', sans-serif; /* direct font fallback */
   }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+  }
+  button,
+  input,
+  select,
+  textarea,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"] {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    color: hsl(var(--foreground));
+  }
+  select {
+    color-scheme: light;
+  }
+  option,
+  optgroup {
+    background-color: white;
+    color: hsl(235 20% 18%);
+  }
+  .dark select {
+    color-scheme: dark;
+  }
+  .dark option,
+  .dark optgroup {
+    background-color: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+  }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif; /* direct font fallback */
   }
@@ -157,5 +191,15 @@
   .border-chart-3 { border-color: hsl(var(--chart-3)); }
   .border-chart-4 { border-color: hsl(var(--chart-4)); }
   .border-chart-5 { border-color: hsl(var(--chart-5)); }
-}
 
+  .dark .bg-white { background-color: hsl(var(--card)); }
+  .dark .bg-white\/70 { background-color: hsl(var(--card) / 0.7); }
+  .dark .bg-red-50 { background-color: hsl(var(--destructive) / 0.16); }
+  .dark .bg-green-50 { background-color: hsl(142 70% 18% / 0.35); }
+  .dark .bg-yellow-50 { background-color: hsl(45 95% 18% / 0.35); }
+  .dark .bg-blue-50 { background-color: hsl(217 80% 20% / 0.35); }
+  .dark .text-red-700 { color: hsl(0 84% 72%); }
+  .dark .text-green-700 { color: hsl(142 70% 72%); }
+  .dark .text-yellow-700 { color: hsl(45 95% 72%); }
+  .dark .text-blue-700 { color: hsl(217 80% 75%); }
+}

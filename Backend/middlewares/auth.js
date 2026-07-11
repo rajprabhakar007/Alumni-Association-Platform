@@ -1,19 +1,15 @@
 import jwt from 'jsonwebtoken'
-const secretKey = "raj1234";
+import { jwtSecret } from "../config/jwt.js";
 const authenticateJWT = (req,res,next)=>{
     const token = req.cookies.accessToken;
-    console.log(token);
     if(!token){
-        console.log("access token not present");
         return res.status(401).json({message:"Unauthorized Access"});
     }
     try{
-        const decoded = jwt.verify(token, secretKey);
-        console.log("Decoded:", decoded);
+        const decoded = jwt.verify(token, jwtSecret);
         req.user = decoded;
         next();
     }catch(err){
-        console.log("JWT ERROR:", err.message);
         if (err.name === "TokenExpiredError") {
             return res.status(401).json({ message: "Token expired" });
         }

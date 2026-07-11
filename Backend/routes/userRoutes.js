@@ -1,14 +1,11 @@
-import express from 'express'
-import userController from '../controllers/userController.js';
-import auth from '../middlewares/auth.js'
-const { createUser } = userController;
-const { loginUser } = userController;
-const { refreshToken } = userController;
-const { fetchUserDetails } = userController;
-const router = express.Router();
+import express from "express";
+import userController from "../controllers/userController.js";
+import auth from "../middlewares/auth.js";
 
-router.get("/fetchUserDetails",auth,fetchUserDetails);
-router.post("/register",createUser);
-router.post("/refresh",refreshToken);
-router.post("/login",loginUser);
+const {
+  getUsers,
+} = userController;
+
+const router = express.Router();
+router.get("/", getUsers);
 export default router;

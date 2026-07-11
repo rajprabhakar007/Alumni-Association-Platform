@@ -3,8 +3,14 @@ import "./index.css";
 import { RouterProvider } from "react-router-dom";
 import { routes } from "./Routes/Routes.jsx";
 
+import { Provider } from "react-redux";
+import { store } from "./app/store.js";
+import { ThemeProvider } from "./app/ThemeProvider.jsx";
+
 createRoot(document.getElementById("root")).render(
-  <>
-    <RouterProvider router={routes} />
-  </>,
+  <Provider store={store}>
+    <ThemeProvider>
+      <RouterProvider router={routes} />
+    </ThemeProvider>
+  </Provider>,
 );

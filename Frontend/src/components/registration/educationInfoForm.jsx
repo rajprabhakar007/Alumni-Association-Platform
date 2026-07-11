@@ -1,84 +1,91 @@
-import { GraduationCap, BookOpen, Calendar, Building2 } from "lucide-react";
-export default function EducationInfoForm({ prevStep, handleChange, formData, handleSubmit }) {
-  const years = Array.from({ length: 30 }, (_, i) => 2000 + i); // 2000–2029
+import { BookOpen, Building2, Calendar, GraduationCap, UserRound } from "lucide-react";
+import { Button } from "../ui/button";
+import { ThemeToggle } from "../theme_toggle";
+
+export default function EducationInfoForm({
+  error,
+  prevStep,
+  handleChange,
+  formData,
+  handleSubmit,
+  submitting,
+}) {
+  const years = Array.from({ length: 35 }, (_, index) => 2000 + index);
+
   return (
-    <>
-      <div className="min-h-screen flex items-center flex-col justify-center bg-white p-6">
-        <h2 className="text-2xl font-semibold text-center mb-1 text-gray-800">
-          Your profile helps you discover new people and
-        </h2>
-        <h2 className="text-2xl font-semibold text-center mb-6 text-gray-800">
-          opportunities
-        </h2>
-        <form
-          onSubmit={handleSubmit}
-          className="w-full max-w-md p-8 border rounded-xl shadow-md bg-white"
-        >
+    <div className="flex min-h-screen items-center justify-center bg-background p-6">
+      <div className="fixed right-4 top-4 z-20">
+        <ThemeToggle />
+      </div>
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-2xl rounded-lg border bg-card p-6 shadow-lg sm:p-8"
+      >
+        <p className="mb-2 text-sm font-medium text-primary">Almost there</p>
+        <h1 className="text-3xl font-bold text-foreground">Complete your academic profile</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          This information powers alumni directory filters, mentorship matching, and job discovery.
+        </p>
 
-
-          {/* School or College */}
-          <label className="block text-sm font-medium mb-1 text-gray-700">
-            School or College/University <span className="text-red-500">*</span>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <label className="space-y-2 sm:col-span-2">
+            <span className="text-sm font-medium">School or college</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <Building2 className="mr-3 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                name="school"
+                value={formData.school}
+                onChange={handleChange}
+                placeholder="Engineering College"
+                required
+                className="h-11 w-full bg-transparent outline-none"
+              />
+            </div>
           </label>
-          <div className="flex items-center border rounded-lg px-3 py-2 mb-4">
-            <Building2 className="text-gray-500 mr-3" size={20} />
-            <input
-              type="text"
-              name="school"
-              value={formData.school}
-              onChange={handleChange}
-              placeholder="Enter school or university"
-              required
-              className="w-full outline-none text-gray-700"
-            />
-          </div>
 
-          {/* Degree */}
-          <label className="block text-sm font-medium mb-1 text-gray-700">
-            Degree
+          <label className="space-y-2">
+            <span className="text-sm font-medium">Degree</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <GraduationCap className="mr-3 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                name="degree"
+                value={formData.degree}
+                onChange={handleChange}
+                placeholder="B.Tech"
+                className="h-11 w-full bg-transparent outline-none"
+              />
+            </div>
           </label>
-          <div className="flex items-center border rounded-lg px-3 py-2 mb-4">
-            <GraduationCap className="text-gray-500 mr-3" size={20} />
-            <input
-              type="text"
-              name="degree"
-              value={formData.degree}
-              onChange={handleChange}
-              placeholder="Enter your degree"
-              className="w-full outline-none text-gray-700"
-            />
-          </div>
 
-          {/* Field of Study */}
-          <label className="block text-sm font-medium mb-1 text-gray-700">
-            Field of study
+          <label className="space-y-2">
+            <span className="text-sm font-medium">Field of study</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <BookOpen className="mr-3 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                name="fieldOfStudy"
+                value={formData.fieldOfStudy}
+                onChange={handleChange}
+                placeholder="Computer Science"
+                className="h-11 w-full bg-transparent outline-none"
+              />
+            </div>
           </label>
-          <div className="flex items-center border rounded-lg px-3 py-2 mb-4">
-            <BookOpen className="text-gray-500 mr-3" size={20} />
-            <input
-              type="text"
-              name="fieldOfStudy"
-              value={formData.fieldOfStudy}
-              onChange={handleChange}
-              placeholder="Enter field of study"
-              className="w-full outline-none text-gray-700"
-            />
-          </div>
 
-          {/* Start & End Year */}
-          <div className="flex justify-between gap-4 mb-4">
-            <div className="flex-1">
-              <label className="block text-sm font-medium mb-1 text-gray-700">
-                Start year <span className="text-red-500">*</span>
-              </label>
+          <label className="space-y-2">
+            <span className="text-sm font-medium">Start year</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <Calendar className="mr-3 h-4 w-4 text-muted-foreground" />
               <select
                 name="startYear"
                 value={formData.startYear}
                 onChange={handleChange}
                 required
-                className="w-full border rounded-lg px-3 py-2 text-gray-700 outline-none"
+                className="h-11 w-full bg-transparent outline-none"
               >
-                <option value="">-</option>
+                <option value="">Select year</option>
                 {years.map((year) => (
                   <option key={year} value={year}>
                     {year}
@@ -86,19 +93,20 @@ export default function EducationInfoForm({ prevStep, handleChange, formData, ha
                 ))}
               </select>
             </div>
+          </label>
 
-            <div className="flex-1">
-              <label className="block text-sm font-medium mb-1 text-gray-700">
-                End year (or expected) <span className="text-red-500">*</span>
-              </label>
+          <label className="space-y-2">
+            <span className="text-sm font-medium">End year</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <Calendar className="mr-3 h-4 w-4 text-muted-foreground" />
               <select
                 name="endYear"
                 value={formData.endYear}
                 onChange={handleChange}
                 required
-                className="w-full border rounded-lg px-3 py-2 text-gray-700 outline-none"
+                className="h-11 w-full bg-transparent outline-none"
               >
-                <option value="">-</option>
+                <option value="">Select year</option>
                 {years.map((year) => (
                   <option key={year} value={year}>
                     {year}
@@ -106,38 +114,37 @@ export default function EducationInfoForm({ prevStep, handleChange, formData, ha
                 ))}
               </select>
             </div>
-          </div>
-
-          {/* Asking whether student or not */}
-          <label className="block text-sm font-medium mb-1 text-gray-700">
-            Are you Currently Studying ? <span className="text-red-500">*</span>
           </label>
-          <div className="flex items-center border rounded-lg px-3 py-2 mb-4">
-            <BookOpen className="text-gray-500 mr-3" size={20} />
-            <select
-              name="isStudent"
-              value={formData.isStudent}
-              onChange={handleChange}
-              required
-              className="w-full outline-none text-gray-700"
-            >
-              <option value="" disabled hidden>
-                Select
-              </option>
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
-          </div>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold cursor-pointer"
-          >
-            Submit
-          </button>
-        </form>
-      </div>
-    </>
+          <label className="space-y-2 sm:col-span-2">
+            <span className="text-sm font-medium">I am joining as</span>
+            <div className="flex items-center rounded-md border bg-background px-3">
+              <UserRound className="mr-3 h-4 w-4 text-muted-foreground" />
+              <select
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                required
+                className="h-11 w-full bg-transparent outline-none"
+              >
+                <option value="student">Current student</option>
+                <option value="alumni">Alumni</option>
+              </select>
+            </div>
+          </label>
+        </div>
+
+        {error && <p className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+          <Button type="button" variant="outline" onClick={prevStep}>
+            Back
+          </Button>
+          <Button type="submit" disabled={submitting}>
+            {submitting ? "Creating account..." : "Create account"}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }

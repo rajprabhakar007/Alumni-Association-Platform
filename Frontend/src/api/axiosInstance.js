@@ -1,37 +1,34 @@
 import axios from "axios";
 
+const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:8080",
-  withCredentials: true, // send cookies automatically
+  baseURL: apiBaseUrl,
+  withCredentials: true,
 });
 
-//  Response interceptor
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
+    const originalRequest = error.config || {};
 
-    // 🚫 Do NOT retry refresh request
-    if (originalRequest.url.includes("/api/users/refresh")) {
+    if (originalRequest.skipAuthRefresh || originalRequest.url?.includes("/api/auth/refresh")) {
       return Promise.reject(error);
     }
 
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry
-    ) {
+    if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
-        await axiosInstance.post("/api/users/refresh");
-        return axiosInstance(originalRequest); // retry request
-      } catch (err) {
-        window.location.href = "/login";
+        await axiosInstance.post("/api/auth/refresh");
+        return axiosInstance(originalRequest);
+      } catch (refreshError) {
+        return Promise.reject(refreshError);
       }
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default axiosInstance;

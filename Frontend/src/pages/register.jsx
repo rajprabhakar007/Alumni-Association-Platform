@@ -1,75 +1,102 @@
 import { useState } from "react";
-import axios from 'axios';
-import PersonalInfoForm from "../components/registration/personalInfoForm";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import axiosInstance from "../api/axiosInstance";
+import { fetchUser } from "../app/userSlice";
 import EducationInfoForm from "../components/registration/educationInfoForm";
+import PersonalInfoForm from "../components/registration/personalInfoForm";
 
 export default function Register() {
-    const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({
-        firstName: "",
-        lastName: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        newsletter: false,
-        school: "",
-        degree: "",
-        fieldOfStudy: "",
-        startYear: "",
-        endYear: "",
-        isStudent: "",
-    });
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    school: "",
+    degree: "",
+    fieldOfStudy: "",
+    startYear: "",
+    endYear: "",
+    role: "student",
+  });
 
-    // handle form switching
-    const nextStep = () => {
-        setStep((prev) => prev + 1);
+  const nextStep = () => setStep((prev) => prev + 1);
+  const prevStep = () => setStep((prev) => prev - 1);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+    setError("");
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      setStep(1);
+      return;
     }
-    const prevStep = () => setStep((prev) => prev - 1);
 
-    // handle input changes
-    const handleChange = (e) => {
-        //setFormData({ ...formData, [e.target.name]: e.target.value });
-        const { name, value } = e.target;
-        setFormData({
-            ...formData,
-            [name]: name === "isStudent" ? value === "Yes" : value
-        });
-        return;
-    };
-    // handle submit
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    setSubmitting(true);
+    setError("");
 
-        // if (formData.password !== formData.confirmPassword) {
-        //     setError("Passwords do not match!");
-        //     return;
-        // }
+    try {
+      const name = `${formData.firstName} ${formData.lastName}`.trim();
 
-        if (!formData.school || !formData.startYear || !formData.endYear) {
-            setError("Please fill all required fields.");
-            return;
-        }
+      await axiosInstance.post("/api/auth/register", {
+        name,
+        email: formData.email,
+        password: formData.password,
+        role: formData.role,
+      });
 
-        try {
-            const res = await axios.post(
-                "http://localhost:8080/api/users/register",
-                formData,
-                { withCredentials: true }
-            );
-            alert("Registered successfully!");
-            console.log(res.data);
-        } catch (err) {
-            console.error(err);
-            alert("Registration failed!");
-        }
-    };
+      await axiosInstance.put("/api/profiles", {
+        education: [
+          {
+            institution: formData.school,
+            degree: formData.degree || "Bachelor of Technology",
+            fieldOfStudy: formData.fieldOfStudy || "Engineering",
+            startYear: Number(formData.startYear),
+            endYear: Number(formData.endYear),
+          },
+        ],
+      });
 
-    switch (step) {
-        case 1:
-            return <PersonalInfoForm nextStep={nextStep} handleChange={handleChange} formData={formData} />;
-        case 2:
-            return <EducationInfoForm prevStep={prevStep} handleChange={handleChange} formData={formData} handleSubmit={handleSubmit} />;
-        default:
-            return null;
+      await dispatch(fetchUser());
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
+  };
+
+  if (step === 1) {
+    return (
+      <PersonalInfoForm
+        error={error}
+        formData={formData}
+        handleChange={handleChange}
+        nextStep={nextStep}
+      />
+    );
+  }
+
+  return (
+    <EducationInfoForm
+      error={error}
+      formData={formData}
+      handleChange={handleChange}
+      handleSubmit={handleSubmit}
+      prevStep={prevStep}
+      submitting={submitting}
+    />
+  );
 }

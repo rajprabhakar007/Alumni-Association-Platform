@@ -1,45 +1,49 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const Schema = mongoose.Schema;
-const userSchema = new Schema({
-    firstName: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    lastName: {
-      type: String,
-      required: true,
-      trim: true,
-      
-    },
-    email : {
-        type: String,
-        required: true
-    },
-    password : {
-        type: String,
-        required: true
-    },
-    role: {
-        type: String,
-        // required: true
-    },
-    bio: String,
-    education: [
-    {
-        institution: {type: String, required: true},
-        degree: { type: String, required: true },
-        field: { type: String, required: true },
-        startYear: { type: Number, required: true },
-        endYear: { type: Number, required: true },
-    }
-    ],
-    isStudent :{
-        type: Boolean,
-        required: true,
-    },
-    avatar:String,
-});
 
-export default mongoose.model("User",userSchema);
+const userSchema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true,
+      lowercase: true,
+      trim: true,
+    },
+
+    password: {
+      type: String,
+      required: true,
+    },
+
+    role: {
+      type: String,
+      enum: ["student", "alumni", "admin"],
+      default: "student",
+      required: true,
+    },
+
+    profilePicture: {
+      type: String,
+      default: "",
+    },
+
+    lastLogin: {
+      type: Date,
+      default: null,
+    },
+  },
+  {
+    timestamps: true, // Automatically creates createdAt and updatedAt
+  }
+);
+
+export default mongoose.model("User", userSchema);
