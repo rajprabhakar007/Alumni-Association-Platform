@@ -7,12 +7,21 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
+const authRefreshSkipPaths = [
+  "/api/auth/login",
+  "/api/auth/register",
+  "/api/auth/refresh",
+  "/api/auth/logout",
+];
+
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config || {};
+    const requestUrl = originalRequest.url || "";
+    const shouldSkipRefresh = authRefreshSkipPaths.some((path) => requestUrl.includes(path));
 
-    if (originalRequest.skipAuthRefresh || originalRequest.url?.includes("/api/auth/refresh")) {
+    if (originalRequest.skipAuthRefresh || shouldSkipRefresh) {
       return Promise.reject(error);
     }
 
