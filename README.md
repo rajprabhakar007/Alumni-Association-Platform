@@ -1,4 +1,4 @@
-# EchoAlma / AlmaConnect
+# EchoAlma 
 
 EchoAlma is a full-stack alumni engagement platform for students, alumni, and administrators. It brings directory search, profile management, mentorship, jobs, events, donations, success stories, notifications, and real-time messaging into one web application.
 
@@ -597,4 +597,4 @@ This project is licensed under the ISC License.
 
 ## Author
 
-Created by Raj Prabhakar.
+Created by Raj Prabhakar, Aditya Roy, Shalini Jha, Sumitra Saha, Ashutosh Sharma.
